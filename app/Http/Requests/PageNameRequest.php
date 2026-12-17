@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Page;
 use App\Rules\NotReservedPageName;
+use App\Rules\UniquePageName;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PageNameRequest extends FormRequest
@@ -24,12 +26,15 @@ class PageNameRequest extends FormRequest
      */
     public function rules()
     {
+        // Set on the rename route only; a new page has no row to leave out.
+        $page = $this->route('page');
+
         return [
             'name' => [
                 'required',
                 'max:255',
-                'unique:pages',
                 'regex:/^([A-Za-z0-9\_\-\.]*)$/',
+                new UniquePageName($page instanceof Page ? $page : null),
                 new NotReservedPageName,
             ],
         ];

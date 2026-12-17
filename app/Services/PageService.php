@@ -113,10 +113,14 @@ class PageService {
 
     public function updatePageName($request, $page): void {
 
-        $page->update(['name' => $request['name']]);
+        // createNewPage() normalises; this did not, so a rename could store a
+        // name that the rest of the application never produces.
+        $name = Page::normalizeName($request['name']);
+
+        $page->update(['name' => $name]);
 
         if ($page->default) {
-            $this->user->update(['username' => $request['name']]);
+            $this->user->update(['username' => $name]);
         }
     }
 
