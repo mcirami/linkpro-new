@@ -1,0 +1,54 @@
+id: 27673
+name: linkpro
+dot-files-as-assets: true
+environments:
+    production:
+        warm: 5
+        domain: link.pro
+        storage: lp-production-images
+        scheduler: true
+        queue-timeout: 300
+        memory: 1024
+        cli-memory: 512
+        runtime: docker
+        # Lambda rejects multi-architecture images and image indexes. Modern
+        # BuildKit defaults to both: it attaches a provenance attestation,
+        # which forces the image into an index, and it targets the host
+        # architecture -- arm64 on Apple Silicon -- while 'runtime: docker'
+        # is x86_64. Pinning both keeps the push a single amd64 manifest.
+        docker-build-options:
+            - platform=linux/amd64
+            - provenance=false
+        database: lp-prod-db
+        firewall: null
+        rate-limit: 100
+        build:
+            - 'rm -f bootstrap/cache/*.php'
+            - 'COMPOSER_MIRROR_PATH_REPOS=1 composer install --no-dev'
+            - 'php artisan event:cache'
+            - 'npm ci && npm run build && rm -rf node_modules'
+    staging:
+        warm: 5
+        domain: staging.link.pro
+        storage: lp-staging-user-images
+        database: staging-database
+        memory: 1024
+        cli-memory: 512
+        runtime: docker
+        # Lambda rejects multi-architecture images and image indexes. Modern
+        # BuildKit defaults to both: it attaches a provenance attestation,
+        # which forces the image into an index, and it targets the host
+        # architecture -- arm64 on Apple Silicon -- while 'runtime: docker'
+        # is x86_64. Pinning both keeps the push a single amd64 manifest.
+        docker-build-options:
+            - platform=linux/amd64
+            - provenance=false
+        rate-limit: 100
+        firewall: null
+        build:
+            - 'rm -f bootstrap/cache/*.php'
+            - 'COMPOSER_MIRROR_PATH_REPOS=1 composer install --no-dev'
+            - 'php artisan event:cache'
+            - 'npm ci && npm run build -- --mode staging && rm -rf node_modules'
+        deploy:
+            - 'php artisan migrate'

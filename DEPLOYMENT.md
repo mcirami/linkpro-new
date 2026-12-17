@@ -2,10 +2,9 @@
 
 This application deploys to AWS Lambda through [Laravel Vapor](https://vapor.laravel.com).
 
-`vapor.yml`, `production.Dockerfile` and `staging.Dockerfile` are all listed in
-`.gitignore`, so **none of the deployment configuration is tracked in this
-repository**. The parts that are not obvious are recorded here so a new machine,
-or a second person deploying, does not have to rediscover them.
+`vapor.yml`, `production.Dockerfile` and `staging.Dockerfile` are tracked here.
+This file explains the parts of them that are not self-evident -- chiefly why the
+Docker build options are not optional.
 
 ## Container runtime
 
@@ -84,10 +83,8 @@ hook, so migrations there are a deliberate, separate step — check
 Drain the queue before a framework upgrade: jobs serialized by the old framework
 are unserialized by the new one.
 
-## Making this file unnecessary
+## Secrets
 
-`vapor.yml` holds no credentials — secrets live in the environment and are read
-with `vapor env:pull`. Dropping the three entries from `.gitignore` and committing
-the files would put the whole deployment configuration under version control and
-make this document redundant. That is the repository owner's call, since the file
-does carry the Vapor project id, the domains, and bucket and database names.
+`vapor.yml` deliberately holds none. Environment secrets live in Vapor and are
+read with `vapor env:pull`; keep it that way, since this file is public to anyone
+with repository access.

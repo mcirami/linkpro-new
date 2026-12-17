@@ -9,7 +9,7 @@
 
 ## Deploying
 
-See [DEPLOYMENT.md](DEPLOYMENT.md). The Vapor configuration and the Dockerfiles are not tracked in this repository, and the Docker build will not produce a Lambda-compatible image without the options recorded there.
+This application deploys to AWS Lambda through Laravel Vapor. See [DEPLOYMENT.md](DEPLOYMENT.md) before changing `vapor.yml` or either Dockerfile: the Docker build will not produce a Lambda-compatible image without the `docker-build-options` recorded there.
 
 ## About Laravel
 
