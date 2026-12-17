@@ -7,6 +7,10 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Deploying
+
+See [DEPLOYMENT.md](DEPLOYMENT.md). The Vapor configuration and the Dockerfiles are not tracked in this repository, and the Docker build will not produce a Lambda-compatible image without the options recorded there.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
