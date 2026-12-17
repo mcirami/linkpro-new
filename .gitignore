@@ -37,7 +37,4 @@ composer-setup.php
 Makefile
 cron.log
 .vapor/
-vapor.yml
-production.Dockerfile
-staging.Dockerfile
 /data
